@@ -1,0 +1,56 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  background: $white;
+}
+
+.logo {
+  margin: 0;
+
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: $primary-color;
+}
+
+.header-actions {
+  @include flex-center;
+  gap: $spacing-lg;
+}
+
+.notification-icon {
+  color: $text-dark;
+  font-size: 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.profile-icon {
+  font-size: 36px;
+  width: 36px;
+  height: 36px;
+  color: $text-dark;
+}
+
+@include mobile {
+  .header {
+    padding: 0 $spacing-sm;
+  }
+
+  .logo {
+    font-size: 1.25rem;
+  }
+
+  .profile-img {
+    width: 32px;
+    height: 32px;
+  }
+}

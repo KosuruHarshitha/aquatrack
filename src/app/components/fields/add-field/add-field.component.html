@@ -1,0 +1,67 @@
+<section class="add-field-page">
+  <button class="close-btn" (click)="close()">
+    <mat-icon>close</mat-icon>
+  </button>
+
+  <div class="form-content">
+    <div class="hero">
+      <div class="hero-icon">
+        <mat-icon>water</mat-icon>
+      </div>
+
+      <h2>Add Aqua Field</h2>
+
+      <p>Add details of your aqua field to start tracking and managing.</p>
+    </div>
+
+    <div class="card">
+      <h3>Basic Information</h3>
+
+      <label>Field Name *</label>
+      <input
+        type="text"
+        placeholder="Enter field name"
+        [(ngModel)]="field.name"
+      />
+
+      <label>Field Type *</label>
+
+      <div class="field-types">
+        <button
+          type="button"
+          class="type-card"
+          [class.active]="field.type === 'Shrimp'"
+          (click)="field.type = 'Shrimp'"
+        >
+          🦐
+          <span>Shrimp</span>
+        </button>
+
+        <button
+          type="button"
+          class="type-card"
+          [class.active]="field.type === 'Fish'"
+          (click)="field.type = 'Fish'"
+        >
+          🐟
+          <span>Fish</span>
+        </button>
+      </div>
+
+      <label>Size (Acres) *</label>
+      <input
+        type="number"
+        placeholder="Enter size in acres"
+        [(ngModel)]="field.size"
+      />
+
+      <label>Seed *</label>
+      <input type="text" placeholder="Enter seed" [(ngModel)]="field.seed" />
+
+      <label>Stocking Date *</label>
+      <input type="date" [(ngModel)]="field.stockingDate" />
+    </div>
+  </div>
+
+  <button class="save-btn" (click)="save()">Save Field</button>
+</section>

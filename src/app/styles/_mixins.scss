@@ -1,0 +1,32 @@
+@use "./variables" as *;
+
+@mixin mobile {
+  @media (max-width: $mobile) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: $desktop) {
+    @content;
+  }
+}
+
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin page-container {
+  min-height: 100vh;
+  padding: $spacing-md;
+  padding-bottom: calc($footer-height + $spacing-md);
+  background: $background-color;
+}

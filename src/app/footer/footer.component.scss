@@ -1,0 +1,35 @@
+@use "../styles/variables" as *;
+@use "../styles/mixins" as *;
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: $footer-height;
+
+  background: $white;
+  border-top: 1px solid $border-color;
+
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.nav-item {
+  @include flex-center;
+  flex-direction: column;
+  gap: $spacing-xs;
+
+  text-decoration: none;
+  color: $text-light;
+  font-size: 12px;
+
+  mat-icon {
+    font-size: 24px;
+  }
+
+  &.active {
+    color: $primary-color;
+  }
+}

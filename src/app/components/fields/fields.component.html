@@ -1,0 +1,83 @@
+@if (showAddFieldForm) {
+  <app-add-field
+    (closeFormEvent)="closeAddFieldForm()"
+    (saveFieldEvent)="saveField($event)"
+  >
+  </app-add-field>
+} @else {
+  <section class="fields-page">
+    <div class="page-header">
+      <h2>Aqua Fields</h2>
+    </div>
+
+    <div class="search-box">
+      <mat-icon>search</mat-icon>
+      <input type="text" placeholder="Search field" />
+    </div>
+
+    @if (fields.length === 0) {
+      <div class="empty-state">
+        <div class="pond-illustration">
+          <mat-icon class="cloud cloud-one">cloud</mat-icon>
+          <mat-icon class="cloud cloud-two">cloud</mat-icon>
+          <div class="pond"></div>
+          <div class="sign-board"></div>
+        </div>
+
+        <h3>No aqua fields yet</h3>
+        <p>
+          You haven't added any aqua fields.<br />
+          Add your first field to start tracking.
+        </p>
+      </div>
+    } @else {
+      <div class="fields-list">
+        @for (field of fields; track field.id) {
+          <div class="field-card">
+            <div class="field-icon">
+              @if (field.type === "Shrimp") {
+                <span>🦐</span>
+              } @else {
+                <span>🐟</span>
+              }
+            </div>
+
+            <div class="field-details">
+              <h3>{{ field.name }}</h3>
+
+              <div class="info-row">
+                <span>Size</span>
+                <strong>{{ field.size }} Acres</strong>
+              </div>
+
+              <div class="info-row">
+                <span>Type</span>
+                <strong>{{ field.type }}</strong>
+              </div>
+
+              <div class="info-row">
+                <span>Active Crop</span>
+                <strong>{{ field.seed }}</strong>
+              </div>
+
+              <div class="info-row">
+                <span>Expense</span>
+                <strong>₹0</strong>
+              </div>
+
+              <div class="status-row">
+                <span>Active</span>
+                <mat-icon>chevron_right</mat-icon>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+
+    <button class="add-field-btn" (click)="openAddFieldForm()">
+      <mat-icon>add</mat-icon>
+      Add Field
+    </button>
+  </section>
+}
