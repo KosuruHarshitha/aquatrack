@@ -1,0 +1,251 @@
+@use "../../styles/variables" as *;
+@use "../../styles/mixins" as *;
+
+.login-page {
+  min-height: 100vh;
+  padding: $spacing-lg $spacing-md;
+  background: linear-gradient(180deg, #eefafa 0%, $white 100%);
+
+  @include flex-center;
+  flex-direction: column;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+
+  .shrimp-icon {
+    font-size: 64px;
+    line-height: 1;
+    margin-bottom: $spacing-sm;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 42px;
+    font-weight: 800;
+    color: $primary-color;
+  }
+
+  p {
+    margin: $spacing-sm 0 0;
+    font-size: 18px;
+    color: $text-light;
+  }
+}
+
+.divider-small {
+  margin-top: $spacing-lg;
+  @include flex-center;
+  gap: $spacing-sm;
+
+  span {
+    width: 40px;
+    height: 2px;
+    background: $primary-color;
+  }
+
+  b {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: $primary-color;
+  }
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+
+  h2 {
+    margin: 0 0 $spacing-sm;
+    font-size: 26px;
+    color: $text-dark;
+  }
+
+  p {
+    margin: 0;
+    color: $text-light;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+.input-box {
+  height: 56px;
+  margin-bottom: $spacing-md;
+  padding: 0 $spacing-md;
+
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+
+  border: 1px solid $border-color;
+  border-radius: 14px;
+  background: $white;
+
+  mat-icon {
+    color: $text-light;
+  }
+
+  input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 15px;
+    color: $text-dark;
+  }
+}
+
+.continue-btn,
+.google-btn {
+  width: 100%;
+  height: 56px;
+  border-radius: 14px;
+
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.continue-btn {
+  border: none;
+  background: $primary-color;
+  color: $white;
+  margin-top: $spacing-sm;
+}
+
+.google-btn {
+  border: 1px solid $border-color;
+  background: $white;
+  color: $text-dark;
+
+  @include flex-center;
+  gap: $spacing-sm;
+}
+
+.google-icon {
+  color: #4285f4;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.divider {
+  margin: $spacing-lg 0;
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+
+  span {
+    flex: 1;
+    height: 1px;
+    background: $border-color;
+  }
+
+  p {
+    margin: 0;
+    color: $text-light;
+    font-size: 13px;
+    font-weight: 700;
+  }
+}
+
+.features {
+  margin-top: $spacing-xl;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $spacing-sm;
+}
+
+.feature {
+  padding: $spacing-md $spacing-sm;
+  border-radius: 16px;
+  background: #eefafa;
+  text-align: center;
+
+  mat-icon {
+    color: $primary-color;
+    font-size: 28px;
+    width: 28px;
+    height: 28px;
+  }
+
+  span {
+    display: block;
+    margin-top: $spacing-sm;
+    color: $text-dark;
+    font-size: 13px;
+    font-weight: 600;
+  }
+}
+
+.copyright {
+  margin-top: $spacing-lg;
+  text-align: center;
+  color: $text-light;
+  font-size: 12px;
+}
+
+/* Small mobile */
+@include mobile {
+  .login-page {
+    padding: $spacing-md;
+  }
+
+  .brand {
+    margin-bottom: $spacing-lg;
+
+    .shrimp-icon {
+      font-size: 56px;
+    }
+
+    h1 {
+      font-size: 36px;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+
+  .intro {
+    h2 {
+      font-size: 23px;
+    }
+
+    p {
+      font-size: 14px;
+    }
+  }
+
+  .features {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Tablet/Desktop */
+@include tablet {
+  .login-card {
+    max-width: 460px;
+  }
+}
+
+@include desktop {
+  .login-card {
+    background: $white;
+    padding: $spacing-xl;
+    border-radius: 28px;
+    box-shadow: 0 10px 30px rgba(0, 137, 123, 0.12);
+  }
+
+  .features {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
