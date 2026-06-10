@@ -1,0 +1,74 @@
+<section class="login-page">
+  <div class="login-card">
+    <div class="brand">
+      <div class="shrimp-icon">🦐</div>
+
+      <h1>AquaTrack</h1>
+      <p>Track. Manage. Grow.</p>
+
+      <div class="divider-small">
+        <span></span>
+        <b></b>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="intro">
+      <h2>Get Started with AquaTrack</h2>
+      <p>
+        Create an account or continue with Google to manage your fields,
+        expenses, inventory and reports.
+      </p>
+    </div>
+
+    <div class="form">
+      <div class="input-box">
+        <mat-icon>mail_outline</mat-icon>
+        <input type="email" placeholder="Email address" [(ngModel)]="email" />
+      </div>
+
+      <div class="input-box">
+        <mat-icon>lock_outline</mat-icon>
+        <input type="password" placeholder="Password" [(ngModel)]="password" />
+        <mat-icon>visibility</mat-icon>
+      </div>
+
+      <button class="continue-btn" (click)="signUpWithEmail()">Continue</button>
+    </div>
+
+    <div class="divider">
+      <span></span>
+      <p>OR</p>
+      <span></span>
+    </div>
+
+    <button class="google-btn" (click)="continueWithGoogle()">
+      <span class="google-icon">G</span>
+      Continue with Google
+    </button>
+
+    <div class="features">
+      <div class="feature">
+        <mat-icon>bar_chart</mat-icon>
+        <span>Track Expenses</span>
+      </div>
+
+      <div class="feature">
+        <mat-icon>grass</mat-icon>
+        <span>Manage Fields</span>
+      </div>
+
+      <div class="feature">
+        <mat-icon>inventory_2</mat-icon>
+        <span>Manage Inventory</span>
+      </div>
+
+      <div class="feature">
+        <mat-icon>description</mat-icon>
+        <span>View Reports</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="copyright">© 2025 AquaTrack. All rights reserved.</p>
+</section>
