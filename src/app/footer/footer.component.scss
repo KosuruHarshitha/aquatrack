@@ -10,6 +10,7 @@
 
   background: $white;
   border-top: 1px solid $border-color;
+  box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.06);
 
   display: flex;
   justify-content: space-around;
@@ -24,12 +25,16 @@
   text-decoration: none;
   color: $text-light;
   font-size: 12px;
+  font-weight: 500;
 
   mat-icon {
-    font-size: 24px;
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
   }
 
   &.active {
     color: $primary-color;
+    font-weight: 600;
   }
 }

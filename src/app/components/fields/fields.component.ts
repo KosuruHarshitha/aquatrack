@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatIcon } from '@angular/material/icon';
 import { AquaField } from '../../core/models/aquafield-model';
 import { AddFieldComponent } from './add-field/add-field.component';
+import { FieldsService } from '../../core/services/fields.service';
 @Component({
   selector: 'app-fields',
   imports: [MatIcon, AddFieldComponent],
@@ -11,7 +12,9 @@ import { AddFieldComponent } from './add-field/add-field.component';
 export class FieldsComponent {
   showAddFieldForm = false;
 
-  fields: AquaField[] = [];
+  private readonly fieldsService = inject(FieldsService);
+
+  readonly fields = this.fieldsService.fields;
 
   openAddFieldForm() {
     this.showAddFieldForm = true;
@@ -22,7 +25,7 @@ export class FieldsComponent {
   }
 
   saveField(field: AquaField) {
-    this.fields.push(field);
+    this.fieldsService.addField(field);
     this.showAddFieldForm = false;
   }
 }
