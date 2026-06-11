@@ -1,1 +1,122 @@
-<p>home works!</p>
+<section class="home-page">
+  <header class="page-header">
+    <h1>Good Morning, {{ userName() }} 👋</h1>
+    <p>Here’s what’s happening in your farm today.</p>
+  </header>
+
+  <section class="stats-grid" aria-label="Farm overview">
+    <article class="stat-card teal">
+      <div class="stat-icon">
+        <mat-icon>account_balance_wallet</mat-icon>
+      </div>
+
+      <div class="stat-content">
+        <span class="stat-label">Total Expenses</span>
+        <strong class="stat-value">{{
+          formatCurrency(totalExpenses())
+        }}</strong>
+        <span class="stat-subtitle">
+          {{
+            hasData() ? "Estimated from your aqua fields" : "No expenses yet"
+          }}
+        </span>
+      </div>
+    </article>
+
+    <article class="stat-card purple">
+      <div class="stat-icon">
+        <mat-icon>spa</mat-icon>
+      </div>
+
+      <div class="stat-content">
+        <span class="stat-label">Active Crops</span>
+        <strong class="stat-value">{{ activeCrops() }}</strong>
+        <span class="stat-subtitle">
+          {{ hasData() ? "Fields currently being tracked" : "No active crops" }}
+        </span>
+      </div>
+    </article>
+
+    <article class="stat-card blue">
+      <div class="stat-icon">
+        <mat-icon>assignment</mat-icon>
+      </div>
+
+      <div class="stat-content">
+        <span class="stat-label">Pending Tasks</span>
+        <strong class="stat-value">{{ pendingTasks() }}</strong>
+        <span class="stat-subtitle">
+          {{ hasData() ? "Tasks waiting for follow-up" : "No pending tasks" }}
+        </span>
+      </div>
+    </article>
+  </section>
+
+  <section class="fields-section">
+    <div class="section-header">
+      <h2>Aqua Fields</h2>
+      <a routerLink="/fields">View All</a>
+    </div>
+
+    @if (hasData()) {
+      <div class="fields-list">
+        @for (field of fields(); track field.id; let i = $index) {
+          <article class="field-card">
+            <div class="field-icon">
+              <span>{{ field.type === "Shrimp" ? "🦐" : "🐟" }}</span>
+            </div>
+
+            <div class="field-details">
+              <h3>{{ fieldTitle(field, i) }}</h3>
+              <p>{{ field.type }} Crop #{{ cropCode(i) }}</p>
+              <span>{{ formatNumber(estimateSeedCount(i)) }} Seeds</span>
+              <strong>Expense: {{ formatCurrency(estimateExpense(i)) }}</strong>
+            </div>
+
+            <span class="status-pill">Active</span>
+          </article>
+        }
+      </div>
+
+      <a class="primary-action" routerLink="/expenses">
+        <mat-icon>add</mat-icon>
+        Add Expense
+      </a>
+    } @else {
+      <article class="empty-state-card">
+        <div class="pond-illustration" aria-hidden="true">
+          <div class="cloud cloud-left"></div>
+          <div class="cloud cloud-right"></div>
+          <div class="sun"></div>
+          <div class="pond"></div>
+          <div class="plants plants-left"></div>
+          <div class="plants plants-right"></div>
+        </div>
+
+        <h3>No Aqua Fields Yet</h3>
+        <p>
+          You haven’t added any aqua fields yet. Add your first field to start
+          tracking your farm.
+        </p>
+
+        <a class="primary-action" routerLink="/fields/add">
+          <mat-icon>add</mat-icon>
+          Add Aqua Field
+        </a>
+      </article>
+
+      <article class="expense-cta-card">
+        <div class="expense-icon">
+          <mat-icon>assignment</mat-icon>
+        </div>
+
+        <div class="expense-copy">
+          <h3>Add your first expense</h3>
+          <p>Track your expenses to manage your farm better.</p>
+        </div>
+
+        <a class="secondary-action" routerLink="/expenses">Add Expense</a>
+      </article>
+    }
+  </section>
+</section>

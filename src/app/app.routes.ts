@@ -45,13 +45,6 @@ export const routes: Routes = [
           ),
       },
       {
-        path: 'inventory',
-        loadComponent: () =>
-          import('./components/inventory/inventory.component').then(
-            (c) => c.InventoryComponent,
-          ),
-      },
-      {
         path: 'reports',
         loadComponent: () =>
           import('./components/reports/reports.component').then(

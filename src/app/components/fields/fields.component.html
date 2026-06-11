@@ -15,7 +15,7 @@
       <input type="text" placeholder="Search field" />
     </div>
 
-    @if (fields.length === 0) {
+    @if (fields().length === 0) {
       <div class="empty-state">
         <div class="pond-illustration">
           <mat-icon class="cloud cloud-one">cloud</mat-icon>
@@ -32,7 +32,7 @@
       </div>
     } @else {
       <div class="fields-list">
-        @for (field of fields; track field.id) {
+        @for (field of fields(); track field.id) {
           <div class="field-card">
             <div class="field-icon">
               @if (field.type === "Shrimp") {
